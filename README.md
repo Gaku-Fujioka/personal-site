@@ -38,7 +38,7 @@ Web開発に取り組む中で制作した作品と、その背景や学びを�
 | --- | --- | --- |
 | [ひといき](https://gaku-fujioka.vercel.app/projects/#hitoiki) | AIとの作業ログから負担の目安を推定し、作業の区切りで休憩を提案するChrome・VS Code拡張 | JPHACKS 2026・チーム開発 |
 | [いえぴた！](https://gaku-fujioka.vercel.app/projects/#iepita) | 暮らし方の診断とスワイプで、自分に合う空き家を探すWebアプリのプロトタイプ | 2人チーム・企画から完成まで約2か月半 |
-| [いこポケ](https://gaku-fujioka.vercel.app/projects/#ikopoke) | 行きたい場所の共有から、おでかけの計画・記録までをまとめるWebアプリ | 個人開発・非公開・開発中 |
+| [いこポケ](https://gaku-fujioka.vercel.app/projects/#ikopoke) | 家族や親しい人と、行きたい場所の共有から計画・記録・思い出までをつなぐWebアプリ | 個人開発・身内向けに運用中・継続開発 |
 
 各作品の技術構成と担当内容は、サイトのProjectsページで紹介しています。いこポケは家族や親しい人向けのため、アプリとソースコードの利用リンクは掲載していません。
 

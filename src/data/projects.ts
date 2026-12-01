@@ -19,12 +19,14 @@ export interface Project {
   featuresLabel: string;
   features: string[];
   approach: string;
+  implementationNotes?: { title: string; text: string }[];
   story: { title: string; text: string };
   status: string;
   result: string | null;
   publicUrl: string | null;
   publicLabel?: string;
   appPrivate?: boolean;
+  appPrivateLabel?: string;
   githubUrl: string | null;
   githubPrivate?: boolean;
   additionalLinks?: { label: string; url: string }[];
@@ -115,10 +117,10 @@ export const projects: Project[] = [
   },
   {
     id: 'ikopoke', legacyId: 'kokoiko', name: 'いこポケ', label: 'IKOPOKE',
-    summary: '行きたい場所の提案から、お出かけの計画・記録まで。',
-    description: '行きたい候補を仲間と共有し、おでかけの計画から訪問記録、思い出の整理までつなげるWebアプリ。行きたい場所も、一緒に過ごした記録も、グループのポケットにまとめます。',
-    caption: '身内向けの非公開アプリ / 個人開発',
-    tags: ['非公開', '開発中', 'TypeScript', 'Next.js'], image: null,
+    summary: '家族や親しい人と、行きたい場所の共有から計画・記録・思い出まで。',
+    description: '家族や親しい人と、行きたい候補の共有から、おでかけの計画・訪問記録・思い出の整理までをつなげるWebアプリです。地図での場所探しや写真付きの記録に対応し、独自ドメインで身内向けに運用しながら改善を続けています。',
+    caption: '身内向けに運用中・継続開発 / 個人開発',
+    tags: ['個人開発', '運用中', 'TypeScript', 'Next.js'], image: null,
     logo: { src: '/images/projects/ikopoke/logo.svg', alt: 'ポケットをモチーフにした、いこポケの正式ロゴ', width: 512, height: 512 },
     previewScreenshots: true,
     screenshots: [
@@ -136,18 +138,29 @@ export const projects: Project[] = [
       },
     ],
     format: '個人開発',
-    technologies: 'TypeScript / Next.js / React / Supabase / Tailwind CSS / shadcn/ui / Vercel',
-    role: '企画・要件整理・UI・実装を担当。',
+    technologies: 'TypeScript / Next.js / React / Supabase（PostgreSQL・認証・ストレージ）/ Tailwind CSS / shadcn/ui / Google Maps・Places API / Playwright / GitHub Actions / Vercel',
+    role: 'AIコーディング支援を活用しながら、企画・要件整理、UI設計・実装、認証・DB設計、API、テスト、デプロイ、公開後の運用改善まで個人で取り組んでいます。',
     featuresLabel: '主な機能',
-    features: ['グループの作成・招待', '行きたい候補の共有・リアクション・コメント', '地図でのスポット検索・候補の保存', 'おでかけ計画とカレンダー', '写真付きの訪問記録・思い出の本'],
-    approach: '候補を集めて終わりにせず、計画を立て、実際に出かけ、思い出として残すまでを一つの流れにすることを重視しています。スマートフォンからも使いやすい画面を目指して改善しています。',
+    features: [
+      'グループの作成・招待と、行きたい候補の共有・リアクション・コメント',
+      'Googleマップでのスポット検索と、保存した候補の地図表示',
+      '日程・参加者・訪問先をまとめるおでかけ計画とカレンダー',
+      '写真付きの訪問記録と、記録を振り返る「思い出の本」',
+      'アプリ内通知、PWA対応、Web Pushの端末設定・再ログイン時の設定復元',
+    ],
+    approach: '候補を集めるだけでなく、計画して出かけ、思い出として振り返るまでを一つの流れにしています。スマートフォンからも使いやすく、安心して使い続けられる体験を目指しています。',
+    implementationNotes: [
+      { title: '共有データの保護', text: 'DBのアクセス制御を設計し、所属するグループの範囲でデータを扱えるようにしています。' },
+      { title: '地図と候補の統合', text: '検索結果と保存済みの候補を同じ地図に表示し、位置情報の利用を拒否した場合や取得に失敗した場合にも対応しています。' },
+      { title: '継続運用の整備', text: 'Playwrightによる主要フローのブラウザE2EテストとGitHub Actionsへの統合、障害確認画面、暗号化バックアップと復旧検証を整えています。' },
+    ],
     story: {
       title: '開発のきっかけ',
       text: 'パートナーと話した「行きたい場所」をまとめて管理し、実際のお出かけや思い出として残したいと考え、開発を始めました。',
     },
-    status: '家族や親しい人との利用を目的とした非公開アプリです。個人開発として改善を続けています。ソースコードも非公開です。',
+    status: '家族や親しい人向けに運用中・継続開発。ソースコードは非公開です。',
     result: null,
-    publicLabel: 'アプリ', appPrivate: true,
+    publicLabel: 'アプリ', appPrivate: true, appPrivateLabel: '身内向けに運用中',
     publicUrl: null,
     githubUrl: null, githubPrivate: true,
   },

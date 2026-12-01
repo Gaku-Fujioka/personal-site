@@ -5,7 +5,7 @@ import ResourceLink from '../components/ResourceLink.astro';
 import TechnologyLabel from '../components/TechnologyLabel.astro';
 import { projects } from '../data/projects';
 ---
-<BaseLayout title="Projects | Gaku Fujioka — 藤岡楽空" description="JPHACKSで開発した拡張機能「ひといき」、空き家探しの「いえぴた！」、個人開発中の「いこポケ」。藤岡楽空の制作の目的、担当、使用技術を紹介します。">
+<BaseLayout title="Projects | Gaku Fujioka — 藤岡楽空" description="JPHACKSで開発した拡張機能「ひといき」、空き家探しの「いえぴた！」、身内向けに運用中の「いこポケ」。藤岡楽空の制作の目的、担当、使用技術を紹介します。">
   <div class="container inner-page projects-page">
     <header class="page-heading"><h1>Projects</h1><p>つくっているもの</p></header>
     <nav class="project-index" aria-label="作品一覧">
@@ -36,6 +36,10 @@ import { projects } from '../data/projects';
           </section>
           <section aria-labelledby={`${project.id}-story`}><h3 id={`${project.id}-story`}>{project.story.title}</h3><p>{project.story.text}</p></section>
           <section aria-labelledby={`${project.id}-approach`}><h3 id={`${project.id}-approach`}>大切にしていること</h3><p>{project.approach}</p></section>
+          {project.implementationNotes && <section aria-labelledby={`${project.id}-implementation`}>
+            <h3 id={`${project.id}-implementation`}>実装で工夫したこと</h3>
+            <ul class="feature-list">{project.implementationNotes.map(({ title, text }) => <li><strong>{title}：</strong>{text}</li>)}</ul>
+          </section>}
           {project.result && <section aria-labelledby={`${project.id}-result`}><h3 id={`${project.id}-result`}>コンテスト</h3><p>{project.result}</p></section>}
         </div>
         {project.screenshots && (
@@ -54,7 +58,7 @@ import { projects } from '../data/projects';
           </section>
         )}
         <div class="project-resources" aria-label={`${project.name}の外部リンク`}>
-          <ResourceLink label={project.publicLabel ?? '公開URL'} url={project.appPrivate ? null : project.publicUrl} pendingLabel={project.appPrivate ? '非公開' : '準備中'} />
+          <ResourceLink label={project.publicLabel ?? '公開URL'} url={project.appPrivate ? null : project.publicUrl} pendingLabel={project.appPrivate ? project.appPrivateLabel ?? '非公開' : '準備中'} />
           <ResourceLink label="GitHub" url={project.githubPrivate ? null : project.githubUrl} pendingLabel={project.githubPrivate ? '非公開' : '準備中'} />
           {project.additionalLinks?.map(({ label, url }) => <ResourceLink label={label} url={url} />)}
         </div>
